@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Horlogerie — Ultra-luxury timepiece boutique. Discover precision-crafted watches for the discerning collector.">
+<title>Horlogerie — Timeless Luxury Watches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#D4AF37;--gold-light:#F0D060;--gold-dark:#A8860A;
+--silver:#C0C0C0;--silver-light:#E8E8E8;--silver-dark:#808080;
+--royal:#1a237e;--royal-light:#3949AB;
+--bg:#050505;--bg2:#0a0a0a;--bg3:#111;
+--text:#F5F0E8;--text-muted:#888;--text-dim:#555;
+--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.08);
+--gold-glow:rgba(212,175,55,0.15);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',sans-serif;font-weight:300;
+  overflow-x:hidden;cursor:none;
+}
+/* Custom cursor */
+#cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .3s,height .3s,opacity .3s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(212,175,55,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out,width .3s,height .3s,opacity .3s}
+body:hover #cursor{opacity:1}
+/* Loading screen */
+#loader{position:fixed;inset:0;background:#050505;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,56px);font-weight:300;letter-spacing:0.3em;color:var(--gold);opacity:0;animation:fadeInLogo 1.2s .3s forwards}
+.loader-sub{font-size:11px;letter-spacing:0.4em;color:var(--text-muted);text-transform:uppercase;margin-top:12px;opacity:0;animation:fadeInLogo 1s .9s forwards}
+.loader-bar{width:200px;height:1px;background:var(--glass-border);margin-top:40px;overflow:hidden}
+.loader-progress{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));width:0;animation:loadBar 2s .5s ease-out forwards}
+@keyframes fadeInLogo{to{opacity:1}}
+@keyframes loadBar{to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;backdrop-filter:blur(0px)}
+nav.scrolled{background:rgba(5,5,5,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:14px 60px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:0.2em;color:var(--gold);text-decoration:none;text-transform:uppercase}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;gap:20px;align-items:center}
+.nav-icon-btn{background:none;border:none;color:var(--text-muted);cursor:none;font-size:20px;transition:color .3s;position:relative}
+.nav-icon-btn:hover{color:var(--gold)}
+.cart-count{position:absolute;top:-6px;right:-8px;background:var(--gold);color:#000;font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:1px;background:var(--text);transition:all .3s}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(26,35,126,0.3) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 70% 50%,rgba(212,175,55,0.08) 0%,transparent 60%),var(--bg)}
+.particles-canvas{position:absolute;inset:0;pointer-events:none}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 30px}
+.hero-eyebrow{font-size:11px;letter-spacing:0.5em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;opacity:0;transform:translateY(20px);animation:heroFadeUp .8s .3s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,120px);font-weight:300;line-height:0.9;letter-spacing:-0.01em;margin-bottom:30px;opacity:0;transform:translateY(40px);animation:heroFadeUp 1s .5s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{font-size:clamp(14px,1.5vw,17px);font-weight:300;color:var(--text-muted);letter-spacing:0.05em;line-height:1.8;max-width:500px;margin:0 auto 50px;opacity:0;transform:translateY(30px);animation:heroFadeUp .9s .7s forwards}
+.hero-ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:heroFadeUp .8s .9s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));color:#000;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;text-decoration:none;font-weight:600;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));opacity:0;transition:opacity .3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(212,175,55,0.4)}
+.btn-primary:hover::before{opacity:1}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:15px 40px;border:1px solid rgba(212,175,55,0.4);color:var(--gold);font-size:12px;letter-spacing:0.25em;text-transform:uppercase;text-decoration:none;font-weight:400;transition:all .3s;position:relative;overflow:hidden}
+.btn-secondary::before{content:'';position:absolute;inset:0;background:rgba(212,175,55,0.1);transform:translateX(-100%);transition:transform .4s}
+.btn-secondary:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,0.15)}
+.btn-secondary:hover::before{transform:translateX(0)}
+.hero-watch{position:absolute;right:0;top:50%;transform:translateY(-50%);width:50%;max-width:700px;pointer-events:none;opacity:.7;animation:watchFloat 6s ease-in-out infinite}
+.hero-watch img{width:100%;object-fit:contain;filter:drop-shadow(0 40px 120px rgba(212,175,55,0.3)) drop-shadow(0 0 60px rgba(26,35,126,0.3))}
+.glow-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;animation:glowPulse 4s ease-in-out infinite}
+.glow-ring:nth-child(1){width:300px;height:300px;border:1px solid rgba(212,175,55,0.2)}
+.glow-ring:nth-child(2){width:450px;height:450px;border:1px solid rgba(212,175,55,0.1);animation-delay:-1s}
+.glow-ring:nth-child(3){width:600px;height:600px;border:1px solid rgba(212,175,55,0.05);animation-delay:-2s}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.5;animation:heroFadeUp .8s 1.5s both}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite}
+.scroll-text{font-size:10px;letter-spacing:0.4em;color:var(--text-muted);text-transform:uppercase}
+@keyframes heroFadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes watchFloat{0%,100%{transform:translateY(-50%) translateY(0)}50%{transform:translateY(-50%) translateY(-20px)}}
+@keyframes glowPulse{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1)}50%{opacity:.6;transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{padding:120px 60px}
+.section-eyebrow{font-size:10px;letter-spacing:0.5em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1.05;margin-bottom:20px}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-subtitle{font-size:15px;color:var(--text-muted);font-weight:300;line-height:1.8;max-width:520px}
+.section-header{margin-bottom:70px}
+.section-header.center{text-align:center}
+.section-header.center .section-subtitle{margin:0 auto}
+
+/* DIVIDER */
+.gold-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px 0}
+.gold-divider.center{margin:24px auto}
+
+/* WATCH CARDS */
+.watches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px}
+.watch-card{
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+  border:1px solid var(--glass-border);
+  border-radius:4px;
+  overflow:hidden;
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .4s;
+  cursor:none;
+}
+.watch-card:hover{transform:translateY(-12px) scale(1.01);box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 40px rgba(212,175,55,0.1);border-color:rgba(212,175,55,0.3)}
+.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:1;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0.04),transparent)}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.watch-card:hover .card-img-wrap img{transform:scale(1.08)}
+.card-badge{position:absolute;top:16px;left:16px;padding:4px 12px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;z-index:1}
+.badge-new{background:rgba(212,175,55,0.15);color:var(--gold);border:1px solid rgba(212,175,55,0.3)}
+.badge-sold{background:rgba(192,192,192,0.1);color:var(--silver);border:1px solid rgba(192,192,192,0.2)}
+.badge-limited{background:rgba(26,35,126,0.3);color:#7986CB;border:1px solid rgba(121,134,203,0.3)}
+.wishlist-btn{position:absolute;top:16px;right:16px;width:36px;height:36px;background:rgba(5,5,5,0.7);border:1px solid var(--glass-border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;z-index:1;font-size:16px;color:var(--text-muted)}
+.wishlist-btn:hover,.wishlist-btn.active{color:#e25555;border-color:rgba(226,85,85,0.3);background:rgba(226,85,85,0.1)}
+.card-body{padding:24px}
+.card-brand{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:4px;color:var(--text)}
+.card-ref{font-size:11px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:12px}
+.card-stars{display:flex;gap:3px;margin-bottom:16px}
+.star{color:var(--gold);font-size:12px}
+.star.half{color:var(--text-dim)}
+.card-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+.card-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold)}
+.card-price-old{font-size:14px;color:var(--text-dim);text-decoration:line-through}
+.card-price-save{font-size:11px;color:#4CAF50;background:rgba(76,175,80,0.1);padding:2px 8px;border-radius:2px}
+.card-actions{display:grid;grid-template-columns:1fr 44px;gap:10px}
+.add-cart-btn{padding:12px;background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.3);color:var(--gold);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;cursor:none;transition:all .3s;font-family:'Inter',sans-serif;font-weight:500}
+.add-cart-btn:hover{background:linear-gradient(135deg,rgba(212,175,55,0.3),rgba(212,175,55,0.1));box-shadow:0 0 20px rgba(212,175,55,0.2)}
+.add-cart-btn.added{background:rgba(76,175,80,0.15);border-color:rgba(76,175,80,0.3);color:#4CAF50}
+.quick-view-btn{background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);color:var(--text-muted);cursor:none;transition:all .3s;font-size:18px;display:flex;align-items:center;justify-content:center}
+.quick-view-btn:hover{border-color:rgba(212,175,55,0.3);color:var(--gold)}
+
+/* FEATURED BANNER */
+.featured-banner{
+  position:relative;overflow:hidden;border-radius:4px;
+  background:linear-gradient(135deg,rgba(26,35,126,0.4),rgba(5,5,5,0.9));
+  border:1px solid var(--glass-border);padding:80px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:60px;
+}
+.featured-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(212,175,55,0.08),transparent)}
+.fb-eyebrow{font-size:10px;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.fb-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,60px);font-weight:300;line-height:1.05;margin-bottom:20px}
+.fb-desc{font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:36px}
+.fb-img{position:relative;display:flex;justify-content:center}
+.fb-img img{max-width:100%;filter:drop-shadow(0 30px 80px rgba(212,175,55,0.25));animation:watchFloat 7s ease-in-out infinite}
+
+/* CATEGORIES */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.category-card{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:4px;cursor:none}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.category-card:hover img{transform:scale(1.1)}
+.category-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.2) 50%,transparent 100%)}
+.category-label{position:absolute;bottom:0;left:0;right:0;padding:24px 20px;z-index:1}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:4px}
+.cat-count{font-size:11px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase}
+.category-card::before{content:'';position:absolute;inset:0;border:1px solid transparent;transition:border-color .3s;z-index:2}
+.category-card:hover::before{border-color:rgba(212,175,55,0.4)}
+
+/* WHY CHOOSE */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px}
+.why-card{padding:40px 30px;background:var(--glass);border:1px solid var(--glass-border);border-radius:4px;transition:all .4s}
+.why-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(212,175,55,0.25);transform:translateY(-6px)}
+.why-icon{width:56px;height:56px;border:1px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:28px;font-size:24px;color:var(--gold);background:rgba(212,175,55,0.05)}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px}
+.why-desc{font-size:13px;color:var(--text-muted);line-height:1.9}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.review-card{padding:36px;background:var(--glass);border:1px solid var(--glass-border);border-radius:4px;transition:all .4s}
+.review-card:hover{border-color:rgba(212,175,55,0.2);transform:translateY(-4px)}
+.review-stars{display:flex;gap:4px;margin-bottom:20px}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;line-height:1.7;color:var(--text-muted);margin-bottom:24px}
+.review-author{display:flex;align-items:center;gap:14px}
+.reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#000;flex-shrink:0}
+.reviewer-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.reviewer-role{font-size:11px;color:var(--text-dim);letter-spacing:0.1em}
+.review-verified{font-size:10px;color:#4CAF50;letter-spacing:0.1em;margin-top:4px}
+
+/* LIMITED EDITION */
+#limited{background:linear-gradient(180deg,var(--bg) 0%,rgba(26,35,126,0.12) 50%,var(--bg) 100%);position:relative;overflow:hidden}
+#limited::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)}
+#limited::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)}
+.limited-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.limited-detail{padding:0 40px}
+.limited-number{font-family:'Cormorant Garamond',serif;font-size:100px;font-weight:300;line-height:1;color:rgba(212,175,55,0.06);position:absolute;top:-20px;right:-10px}
+.limited-spec{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--glass-border)}
+.spec-key{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim)}
+.spec-val{font-size:13px;color:var(--text);font-weight:400}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0}
+.countdown-unit{text-align:center;background:var(--glass);border:1px solid var(--glass-border);padding:16px 8px}
+.countdown-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold)}
+.countdown-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
+.limited-img-wrap{position:relative}
+.limited-img-wrap img{width:100%;border-radius:4px;filter:drop-shadow(0 40px 100px rgba(212,175,55,0.2))}
+.limited-sold-bar{margin-top:30px}
+.sold-label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px;color:var(--text-muted)}
+.sold-track{height:2px;background:var(--glass-border);border-radius:1px;overflow:hidden}
+.sold-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));width:73%;transition:width 1.5s ease}
+
+/* BRAND STORY */
+#brand-story{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;padding:140px 60px}
+.story-img-wrap{position:relative}
+.story-img-wrap img{width:100%;border-radius:4px;filter:grayscale(20%)}
+.story-img-accent{position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;border:1px solid rgba(212,175,55,0.2);border-radius:4px;z-index:-1}
+.story-year{font-family:'Cormorant Garamond',serif;font-size:100px;font-weight:300;color:rgba(212,175,55,0.08);line-height:1;margin-bottom:-20px}
+.story-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.5vw,32px);font-style:italic;font-weight:300;line-height:1.5;margin:24px 0 20px;color:var(--text-muted)}
+.story-text{font-size:14px;color:var(--text-muted);line-height:2;margin-bottom:16px}
+.story-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:50px;padding-top:40px;border-top:1px solid var(--glass-border)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--gold)}
+.stat-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
+
+/* NEWSLETTER */
+#newsletter{text-align:center;padding:120px 60px;position:relative;overflow:hidden}
+#newsletter::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(212,175,55,0.05),transparent)}
+.newsletter-form{display:flex;max-width:520px;margin:40px auto 0;gap:0}
+.newsletter-input{flex:1;padding:16px 24px;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-right:none;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .3s}
+.newsletter-input::placeholder{color:var(--text-dim)}
+.newsletter-input:focus{border-color:rgba(212,175,55,0.4)}
+.newsletter-btn{padding:16px 32px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;border:none;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;cursor:none;font-weight:600;transition:all .3s;white-space:nowrap;font-family:'Inter',sans-serif}
+.newsletter-btn:hover{opacity:.9;box-shadow:0 0 30px rgba(212,175,55,0.4)}
+.newsletter-note{font-size:12px;color:var(--text-dim);margin-top:16px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--glass-border);padding:80px 60px 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand .nav-logo{display:block;margin-bottom:20px}
+.footer-desc{font-size:13px;color:var(--text-dim);line-height:1.9;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);text-decoration:none;font-size:14px;transition:all .3s}
+.social-btn:hover{border-color:rgba(212,175,55,0.4);color:var(--gold)}
+.footer-col-title{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{text-decoration:none;color:var(--text-dim);font-size:13px;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--glass-border);flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:12px;color:var(--text-dim)}
+.footer-legal{display:flex;gap:24px}
+.footer-legal a{font-size:12px;color:var(--text-dim);text-decoration:none;transition:color .3s}
+.footer-legal a:hover{color:var(--gold)}
+
+/* CART SIDEBAR */
+#cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:420px;background:rgba(10,10,10,0.97);border-left:1px solid var(--glass-border);z-index:2000;transform:translateX(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94);backdrop-filter:blur(20px);display:flex;flex-direction:column}
+#cart-sidebar.open{transform:translateX(0)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding:30px;border-bottom:1px solid var(--glass-border)}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;letter-spacing:0.1em}
+.close-btn{background:none;border:none;color:var(--text-muted);cursor:none;font-size:24px;transition:color .3s;line-height:1}
+.close-btn:hover{color:var(--text)}
+.cart-items{flex:1;overflow-y:auto;padding:20px 30px}
+.cart-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--glass-border)}
+.cart-item-img{width:80px;height:80px;object-fit:cover;flex-shrink:0;background:var(--glass)}
+.cart-item-info{flex:1}
+.cart-item-brand{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:8px}
+.cart-item-price{font-size:15px;color:var(--gold)}
+.cart-item-qty{display:flex;align-items:center;gap:12px;margin-top:10px}
+.qty-btn{width:28px;height:28px;background:var(--glass);border:1px solid var(--glass-border);color:var(--text);cursor:none;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.qty-btn:hover{border-color:rgba(212,175,55,0.4);color:var(--gold)}
+.qty-num{font-size:14px;min-width:20px;text-align:center}
+.remove-btn{margin-left:auto;background:none;border:none;color:var(--text-dim);cursor:none;font-size:18px;transition:color .3s}
+.remove-btn:hover{color:#e25555}
+.cart-footer{padding:24px 30px;border-top:1px solid var(--glass-border)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:20px}
+.cart-total-label{font-size:13px;color:var(--text-muted)}
+.cart-total-price{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold)}
+.cart-empty{text-align:center;padding:80px 20px;color:var(--text-dim)}
+.cart-empty-icon{font-size:48px;margin-bottom:20px;opacity:.3}
+.cart-empty-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300}
+
+/* OVERLAY */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1999;opacity:0;visibility:hidden;transition:all .3s}
+#overlay.active{opacity:1;visibility:visible}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:rgba(10,10,10,0.95);border:1px solid rgba(212,175,55,0.4);color:var(--text);padding:16px 24px;font-size:13px;z-index:3000;transform:translateY(80px);opacity:0;transition:all .4s;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-gold{border-color:var(--gold);color:var(--gold)}
+
+/* SEARCH OVERLAY */
+#search-overlay{position:fixed;inset:0;background:rgba(5,5,5,0.97);z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding-top:120px;opacity:0;visibility:hidden;transition:all .3s;backdrop-filter:blur(10px)}
+#search-overlay.active{opacity:1;visibility:visible}
+.search-box{width:100%;max-width:700px;padding:0 30px}
+.search-input-wrap{position:relative;border-bottom:1px solid rgba(212,175,55,0.4);margin-bottom:40px}
+.search-input{width:100%;background:none;border:none;outline:none;font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,56px);font-weight:300;color:var(--text);padding:20px 0;letter-spacing:0.02em}
+.search-input::placeholder{color:rgba(255,255,255,0.15)}
+.search-close{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:none;font-size:32px;transition:color .3s}
+.search-close:hover{color:var(--text)}
+
+/* MOBILE NAV */
+.mobile-menu{position:fixed;inset:0;background:rgba(5,5,5,0.98);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0;visibility:hidden;transition:all .4s}
+.mobile-menu.active{opacity:1;visibility:visible}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--text-muted);text-decoration:none;letter-spacing:0.1em;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:30px;right:30px;background:none;border:none;color:var(--text-muted);cursor:none;font-size:32px;transition:color .3s}
+.mobile-close:hover{color:var(--text)}
+
+/* PRODUCT MODAL */
+#product-modal{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
+#product-modal.active{opacity:1;visibility:visible}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px)}
+.modal-content{position:relative;background:var(--bg2);border:1px solid var(--glass-border);border-radius:4px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr}
+.modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--text-muted);cursor:none;width:36px;height:36px;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .3s;z-index:1}
+.modal-close:hover{color:var(--text);border-color:var(--glass-border)}
+.modal-img-side{position:relative;background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,0.08),transparent);display:flex;align-items:center;justify-content:center;padding:40px;min-height:450px}
+.modal-img-side img{max-width:100%;max-height:380px;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(212,175,55,0.2));transition:transform .4s}
+.modal-img-side img:hover{transform:scale(1.05) rotate(3deg)}
+.modal-info-side{padding:50px 40px}
+.modal-brand{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1.1;margin-bottom:8px}
+.modal-ref{font-size:12px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:20px}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold);margin-bottom:30px}
+.modal-specs{display:flex;flex-direction:column;gap:0;margin-bottom:30px}
+.modal-spec-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border)}
+.modal-spec-key{font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-dim)}
+.modal-spec-val{font-size:13px;color:var(--text);text-align:right}
+.qty-selector{display:flex;align-items:center;gap:0;margin-bottom:20px}
+.qty-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-right:20px}
+.modal-actions{display:flex;flex-direction:column;gap:12px}
+.modal-add-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;border:none;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;cursor:none;font-weight:700;font-family:'Inter',sans-serif;transition:all .3s}
+.modal-add-btn:hover{opacity:.9;box-shadow:0 10px 40px rgba(212,175,55,0.4)}
+.modal-wish-btn{width:100%;padding:14px;background:none;border:1px solid var(--glass-border);color:var(--text-muted);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;cursor:none;font-family:'Inter',sans-serif;transition:all .3s}
+.modal-wish-btn:hover{border-color:rgba(212,175,55,0.3);color:var(--gold)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s,transform .8s}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s,transform .8s}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger .watch-card,.stagger .why-card,.stagger .review-card,.stagger .category-card{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.stagger.visible .watch-card:nth-child(1),.stagger.visible .why-card:nth-child(1),.stagger.visible .review-card:nth-child(1),.stagger.visible .category-card:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.05s}
+.stagger.visible .watch-card:nth-child(2),.stagger.visible .why-card:nth-child(2),.stagger.visible .review-card:nth-child(2),.stagger.visible .category-card:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.15s}
+.stagger.visible .watch-card:nth-child(3),.stagger.visible .why-card:nth-child(3),.stagger.visible .review-card:nth-child(3),.stagger.visible .category-card:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.25s}
+.stagger.visible .watch-card:nth-child(4),.stagger.visible .why-card:nth-child(4),.stagger.visible .review-card:nth-child(4),.stagger.visible .category-card:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.35s}
+.stagger.visible .watch-card:nth-child(5),.stagger.visible .why-card:nth-child(5),.stagger.visible .category-card:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.45s}
+.stagger.visible .watch-card:nth-child(6),.stagger.visible .why-card:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.55s}
+
+/* FILTERS */
+.filters-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{padding:8px 20px;background:none;border:1px solid var(--glass-border);color:var(--text-muted);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;cursor:none;transition:all .3s;font-family:'Inter',sans-serif}
+.filter-btn.active,.filter-btn:hover{border-color:rgba(212,175,55,0.4);color:var(--gold);background:rgba(212,175,55,0.05)}
+
+/* CHECKOUT MODAL */
+#checkout-modal{position:fixed;inset:0;z-index:3500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
+#checkout-modal.active{opacity:1;visibility:visible}
+.checkout-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.9);backdrop-filter:blur(12px)}
+.checkout-box{position:relative;background:var(--bg2);border:1px solid var(--glass-border);border-radius:4px;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:50px 44px}
+.checkout-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--text-muted);cursor:none;width:34px;height:34px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.checkout-close:hover{color:var(--text)}
+.checkout-step{display:none}
+.checkout-step.active{display:block}
+.checkout-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.checkout-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:6px}
+.checkout-subtitle{font-size:13px;color:var(--text-muted);margin-bottom:30px;line-height:1.7}
+.order-summary-box{background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);padding:20px;margin-bottom:28px}
+.order-summary-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--glass-border)}
+.order-summary-item:last-child{border-bottom:none;padding-top:14px}
+.osi-name{font-size:13px;color:var(--text-muted)}
+.osi-price{font-size:14px;color:var(--text);font-weight:400}
+.osi-total-label{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim)}
+.osi-total-price{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-dim)}
+.form-input,.form-select,.form-textarea{background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;padding:12px 16px;outline:none;transition:border-color .3s;width:100%;border-radius:2px}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(212,175,55,0.5)}
+.form-select{cursor:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-select option{background:#111;color:var(--text)}
+.form-textarea{resize:vertical;min-height:80px}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.payment-option{padding:16px;border:1px solid var(--glass-border);cursor:none;transition:all .3s;text-align:center;position:relative}
+.payment-option.selected{border-color:rgba(212,175,55,0.5);background:rgba(212,175,55,0.05)}
+.payment-option input{position:absolute;opacity:0;width:0;height:0}
+.payment-option-icon{font-size:22px;margin-bottom:6px}
+.payment-option-name{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)}
+.payment-option.selected .payment-option-name{color:var(--gold)}
+.checkout-nav{display:flex;gap:12px;margin-top:24px}
+.checkout-progress{display:flex;align-items:center;gap:8px;margin-bottom:32px}
+.cp-step{display:flex;align-items:center;gap:8px}
+.cp-dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-dim);transition:all .3s}
+.cp-dot.active{border-color:var(--gold);background:rgba(212,175,55,0.1);color:var(--gold)}
+.cp-dot.done{border-color:var(--gold);background:var(--gold);color:#000;font-weight:700}
+.cp-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim)}
+.cp-label.active{color:var(--gold)}
+.cp-line{flex:1;height:1px;background:var(--glass-border);max-width:40px}
+.success-screen{text-align:center;padding:20px 0}
+.success-icon{font-size:56px;margin-bottom:20px;animation:successPop .5s ease}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;margin-bottom:12px;color:var(--gold)}
+.success-msg{font-size:14px;color:var(--text-muted);line-height:1.9;max-width:400px;margin:0 auto 30px}
+.whatsapp-confirm-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:#25D366;color:#000;border:none;font-size:13px;font-weight:700;letter-spacing:0.1em;cursor:none;transition:all .3s;font-family:'Inter',sans-serif}
+.whatsapp-confirm-btn:hover{background:#1ebe5a;box-shadow:0 0 30px rgba(37,211,102,0.3)}
+.form-error{font-size:11px;color:#e25555;margin-top:4px;display:none}
+.form-error.show{display:block}
+@keyframes successPop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media(max-width:600px){.checkout-box{padding:32px 20px}.form-row{grid-template-columns:1fr}.payment-methods{grid-template-columns:1fr}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  #brand-story{grid-template-columns:1fr;gap:60px}
+  .limited-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links,.nav-actions .nav-icon-btn:not(.cart-btn){display:none}
+  .hamburger{display:flex}
+  section{padding:80px 24px}
+  .hero-content{text-align:left;max-width:100%}
+  .hero-ctas{justify-content:flex-start}
+  .hero-watch{display:none}
+  .featured-banner{grid-template-columns:1fr;padding:40px 30px;gap:30px}
+  .fb-img{display:none}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .modal-content{grid-template-columns:1fr}
+  .modal-img-side{min-height:260px}
+  #cart-sidebar{width:100%}
+  #brand-story{padding:80px 24px}
+}
+@media(max-width:480px){
+  .watches-grid{grid-template-columns:1fr}
+  .categories-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">Horlogerie</div>
+  <div class="loader-sub">Maison de Haute Horlogerie · Est. 1887</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="#collections">Collections</a>
+  <a href="#bestsellers">Best Sellers</a>
+  <a href="#arrivals">New Arrivals</a>
+  <a href="#limited">Limited Edition</a>
+  <a href="#brand-story">Our Story</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Horlogerie</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#bestsellers">Best Sellers</a></li>
+    <li><a href="#arrivals">New Arrivals</a></li>
+    <li><a href="#limited">Limited Edition</a></li>
+    <li><a href="#brand-story">Our Story</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" id="search-btn" title="Search" aria-label="Search">🔍</button>
+    <button class="nav-icon-btn cart-btn" id="cart-btn" title="Cart" aria-label="Open cart">🛍️<span class="cart-count" id="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <input class="search-input" placeholder="Search timepieces…" id="search-input" type="text">
+      <button class="search-close" id="search-close">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--text-dim);letter-spacing:0.2em;text-transform:uppercase">Popular searches: Tourbillon · Perpetual Calendar · Chronograph · GMT</p>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas class="particles-canvas" id="particles-canvas"></canvas>
+  <div class="hero-bg"></div>
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Maison de Haute Horlogerie · Since 1887</div>
+    <h1 class="hero-title">Timeless<br><em>Luxury</em></h1>
+    <p class="hero-subtitle">Crafted for those who value precision and elegance. Each timepiece is a testament to generations of artisanal mastery.</p>
+    <div class="hero-ctas">
+      <a href="#collections" class="btn-primary">Shop Collection →</a>
+      <a href="#brand-story" class="btn-secondary">Explore Luxury</a>
+    </div>
+  </div>
+  <div class="hero-watch">
+    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&q=90&auto=format&fit=crop" alt="Luxury watch">
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-text">Scroll</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTIONS -->
+<section id="collections" style="padding:120px 60px">
+  <div class="featured-banner reveal">
+    <div>
+      <div class="fb-eyebrow">Featured — 2025 Opus Collection</div>
+      <h2 class="fb-title">The Grand Complications <em>Tourbillon</em></h2>
+      <p class="fb-desc">A masterwork of mechanical ingenuity. Sixty-two hand-assembled components, three days of power reserve, and a flying tourbillon at six o'clock. Only fourteen will ever exist.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="#" class="btn-primary" onclick="openModal(featuredWatch);return false">View Piece →</a>
+        <a href="#" class="btn-secondary" onclick="scrollTo({top:document.getElementById('bestsellers').offsetTop,behavior:'smooth'});return false">Browse All</a>
+      </div>
+    </div>
+    <div class="fb-img">
+      <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=700&q=90&auto=format&fit=crop" alt="Grand Complications Tourbillon">
+    </div>
+  </div>
+
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Curated for Collectors</div>
+    <h2 class="section-title">Featured <em>Collections</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="filters-row">
+    <button class="filter-btn active" onclick="filterWatches('all',this)">All</button>
+    <button class="filter-btn" onclick="filterWatches('dress',this)">Dress</button>
+    <button class="filter-btn" onclick="filterWatches('sport',this)">Sport</button>
+    <button class="filter-btn" onclick="filterWatches('diver',this)">Diver</button>
+    <button class="filter-btn" onclick="filterWatches('tourbillon',this)">Tourbillon</button>
+  </div>
+
+  <div class="watches-grid stagger" id="collections-grid"></div>
+</section>
+
+<!-- BEST SELLERS -->
+<section id="bestsellers" style="background:linear-gradient(180deg,var(--bg) 0%,rgba(255,255,255,0.015) 50%,var(--bg) 100%);padding:120px 60px">
+  <div class="section-header center reveal">
+    <div class="section-eyebrow">Most Coveted</div>
+    <h2 class="section-title">Best <em>Sellers</em></h2>
+    <div class="gold-divider center"></div>
+    <p class="section-subtitle">The timepieces our clients return to again and again — proven icons of horological excellence.</p>
+  </div>
+  <div class="watches-grid stagger" id="bestsellers-grid"></div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section id="arrivals" style="padding:120px 60px">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Just Arrived</div>
+    <h2 class="section-title">New <em>Arrivals</em></h2>
+    <div class="gold-divider"></div>
+    <p class="section-subtitle">Fresh from the ateliers of Geneva and Tokyo — the newest additions to our curated selection.</p>
+  </div>
+  <div class="watches-grid stagger" id="arrivals-grid"></div>
+</section>
+
+<!-- LUXURY CATEGORIES -->
+<section id="categories" style="padding:120px 60px;background:var(--bg2)">
+  <div class="section-header center reveal">
+    <div class="section-eyebrow">Shop by Style</div>
+    <h2 class="section-title">Luxury <em>Categories</em></h2>
+    <div class="gold-divider center"></div>
+  </div>
+  <div class="categories-grid stagger">
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&q=80&auto=format&fit=crop" alt="Dress Watches" loading="lazy">
+      <div class="category-label">
+        <div class="cat-name">Dress Watches</div>
+        <div class="cat-count">48 Pieces</div>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=500&q=80&auto=format&fit=crop" alt="Sports Watches" loading="lazy">
+      <div class="category-label">
+        <div class="cat-name">Sports</div>
+        <div class="cat-count">36 Pieces</div>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500&q=80&auto=format&fit=crop" alt="Divers" loading="lazy">
+      <div class="category-label">
+        <div class="cat-name">Divers</div>
+        <div class="cat-count">24 Pieces</div>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500&q=80&auto=format&fit=crop" alt="Tourbillons" loading="lazy">
+      <div class="category-label">
+        <div class="cat-name">Tourbillons</div>
+        <div class="cat-count">12 Pieces</div>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=500&q=80&auto=format&fit=crop" alt="Chronographs" loading="lazy">
+      <div class="category-label">
+        <div class="cat-name">Chronographs</div>
+        <div class="cat-count">31 Pieces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" style="padding:120px 60px">
+  <div class="section-header center reveal">
+    <div class="section-eyebrow">Our Commitment</div>
+    <h2 class="section-title">Why <em>Horlogerie</em></h2>
+    <div class="gold-divider center"></div>
+  </div>
+  <div class="why-grid stagger">
+    <div class="why-card">
+      <div class="why-icon">✦</div>
+      <h3 class="why-title">Certified Authenticity</h3>
+      <p class="why-desc">Every timepiece arrives with a full provenance certificate, manufacturer documentation, and our independent authentication seal. No compromises.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">◈</div>
+      <h3 class="why-title">White-Glove Service</h3>
+      <p class="why-desc">Your dedicated horological advisor accompanies every transaction — from selection to delivery, and through every service interval that follows.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⟡</div>
+      <h3 class="why-title">30-Day Returns</h3>
+      <p class="why-desc">If your timepiece is not everything you imagined, return it within thirty days, unworn, for a full refund. No questions asked.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">◇</div>
+      <h3 class="why-title">Insured Shipping</h3>
+      <p class="why-desc">Every order ships via armored courier, fully insured for its replacement value. Real-time tracking, signature required — your peace of mind is absolute.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">❋</div>
+      <h3 class="why-title">Lifetime Servicing</h3>
+      <p class="why-desc">Our master watchmakers will service any timepiece purchased through Horlogerie for life, at preferential rates, using only original manufacturer components.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⬡</div>
+      <h3 class="why-title">Investment Advisory</h3>
+      <p class="why-desc">Luxury timepieces are enduring stores of value. Our experts help you build a collection that appreciates — both in sentiment and market worth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section id="reviews" style="background:var(--bg2);padding:120px 60px">
+  <div class="section-header center reveal">
+    <div class="section-eyebrow">Client Voices</div>
+    <h2 class="section-title">What Collectors <em>Say</em></h2>
+    <div class="gold-divider center"></div>
+  </div>
+  <div class="reviews-grid stagger">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Celestia Perpetual arrived in the most exquisite presentation box. The watch itself surpassed even the photographs — the depth of the blue dial is utterly mesmerizing."</p>
+      <div class="review-author">
+        <div class="reviewer-avatar">JM</div>
+        <div>
+          <div class="reviewer-name">James Mortimer</div>
+          <div class="reviewer-role">Private Collector · London</div>
+          <div class="review-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My fifth purchase from Horlogerie, and each transaction has been more refined than the last. The personal advisor service is genuinely unmatched in this space."</p>
+      <div class="review-author">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Sophia Reinhardt</div>
+          <div class="reviewer-role">Art Dealer · Zürich</div>
+          <div class="review-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I have dealt with the finest maisons directly, and Horlogerie's curation and service exceeds even those experiences. This is the future of luxury retail."</p>
+      <div class="review-author">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <div class="reviewer-name">Arjun Kapoor</div>
+          <div class="reviewer-role">Industrialist · Mumbai</div>
+          <div class="review-verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITED EDITION -->
+<section id="limited">
+  <div class="limited-grid">
+    <div class="limited-img-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=700&q=90&auto=format&fit=crop" alt="Limited Edition Midnight Tourbillon" loading="lazy">
+      <div class="limited-sold-bar">
+        <div class="sold-label"><span>Units claimed</span><span>73 / 100</span></div>
+        <div class="sold-track"><div class="sold-fill"></div></div>
+      </div>
+    </div>
+    <div class="limited-detail reveal-right">
+      <div class="section-eyebrow">Exclusive Release · 100 Pieces Only</div>
+      <h2 class="section-title">Midnight <em>Tourbillon</em><br>Obsidian Edition</h2>
+      <div class="gold-divider"></div>
+      <div class="limited-specs">
+        <div class="limited-spec"><span class="spec-key">Movement</span><span class="spec-val">Manual-wind, 72h power reserve</span></div>
+        <div class="limited-spec"><span class="spec-key">Case</span><span class="spec-val">Obsidian DLC titanium, 41mm</span></div>
+        <div class="limited-spec"><span class="spec-key">Crystal</span><span class="spec-val">Sapphire, 6× anti-reflective</span></div>
+        <div class="limited-spec"><span class="spec-key">Strap</span><span class="spec-val">Alligator mississippiensis</span></div>
+        <div class="limited-spec"><span class="spec-key">Edition</span><span class="spec-val">100 pieces, individually numbered</span></div>
+        <div class="limited-spec"><span class="spec-key">Price</span><span class="spec-val" style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px">$148,000</span></div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit"><div class="countdown-num" id="cd-d">07</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cd-h">14</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cd-m">32</div><div class="countdown-label">Min</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cd-s">00</div><div class="countdown-label">Sec</div></div>
+      </div>
+      <button class="btn-primary" style="display:inline-flex" onclick="addToCart({name:'Midnight Tourbillon',brand:'Horlogerie Exclusif',price:148000,img:'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=200&q=80&auto=format&fit=crop'})">Reserve Your Piece →</button>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="brand-story">
+  <div class="story-img-wrap reveal-left">
+    <div class="story-year">1887</div>
+    <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700&q=90&auto=format&fit=crop" alt="Horlogerie atelier" loading="lazy">
+    <div class="story-img-accent"></div>
+  </div>
+  <div class="reveal-right">
+    <div class="section-eyebrow">Our Heritage</div>
+    <h2 class="section-title">A Legacy of<br><em>Mastery</em></h2>
+    <div class="gold-divider"></div>
+    <p class="story-quote">"Time is the most precious material we work with. We owe it our finest craft."</p>
+    <p style="font-size:12px;color:var(--text-dim);letter-spacing:0.15em;margin-bottom:24px">— Henri Deschamps, Founder, 1887</p>
+    <p class="story-text">Founded in the watchmaking valleys of the Swiss Jura, Horlogerie has spent over a century sourcing, authenticating, and presenting the world's most extraordinary timepieces to collectors who refuse to accept anything less than extraordinary.</p>
+    <p class="story-text">We do not simply sell watches. We curate relationships between collectors and the mechanical poetry they deserve — from first consultation to the heirloom your grandchildren will wear.</p>
+    <div class="story-stats">
+      <div><div class="stat-num">138</div><div class="stat-label">Years of Heritage</div></div>
+      <div><div class="stat-num">4,200+</div><div class="stat-label">Collectors Served</div></div>
+      <div><div class="stat-num">34</div><div class="stat-label">Countries</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="reveal">
+    <div class="section-eyebrow" style="text-align:center">The Inner Circle</div>
+    <h2 class="section-title" style="text-align:center">Rare Access,<br><em>First</em></h2>
+    <div class="gold-divider center"></div>
+    <p style="font-size:15px;color:var(--text-muted);max-width:480px;margin:0 auto;text-align:center;line-height:1.9">Pre-releases, private viewings, and investment insights — exclusively for Horlogerie correspondents. No spam. Ever.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Your email address" id="nl-email">
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+    <p class="newsletter-note">Unsubscribe anytime. We respect your privacy as much as your time.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Horlogerie</a>
+      <p class="footer-desc">Maison de Haute Horlogerie since 1887. Purveyors of the world's finest timepieces to discerning collectors across 34 countries.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Instagram">◈</a>
+        <a href="#" class="social-btn" aria-label="X / Twitter">✦</a>
+        <a href="#" class="social-btn" aria-label="Facebook">⬡</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▷</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Collections</h4>
+      <ul class="footer-links">
+        <li><a href="#">Dress Watches</a></li>
+        <li><a href="#">Sports & Divers</a></li>
+        <li><a href="#">Tourbillons</a></li>
+        <li><a href="#">Chronographs</a></li>
+        <li><a href="#">Perpetual Calendars</a></li>
+        <li><a href="#">Limited Editions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">Authentication</a></li>
+        <li><a href="#">Servicing & Repair</a></li>
+        <li><a href="#">Investment Advisory</a></li>
+        <li><a href="#">Private Appointments</a></li>
+        <li><a href="#">Insurance</a></li>
+        <li><a href="#">Consignment</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Company</h4>
+      <ul class="footer-links">
+        <li><a href="#brand-story">Our Story</a></li>
+        <li><a href="#">Ateliers</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div style="margin-top:30px">
+        <h4 class="footer-col-title">Contact</h4>
+        <p style="font-size:13px;color:var(--text-dim);line-height:2">+41 22 XXX XXXX<br>conseil@horlogerie.com<br>Geneva · New York · Dubai</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Horlogerie SA. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Sale</a>
+      <a href="#">Authenticity Guarantee</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <span class="cart-title">Your Selection</span>
+    <button class="close-btn" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">◇</div>
+      <div class="cart-empty-text">Your cart awaits a timepiece</div>
+      <p style="font-size:13px;color:var(--text-dim);margin-top:8px">Explore our collection above</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">$0</span>
+    </div>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:12px" onclick="checkout()">Proceed to Checkout →</button>
+    <button class="btn-secondary" style="width:100%;justify-content:center" onclick="closeCart()">Continue Browsing</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="product-modal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-content" id="modal-content">
+    <div class="modal-img-side">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-info-side">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-brand" id="modal-brand"></div>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <div class="modal-ref" id="modal-ref"></div>
+      <div class="review-stars" style="margin-bottom:16px">★★★★★</div>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-specs" id="modal-specs"></div>
+      <div class="qty-selector" style="margin-bottom:20px">
+        <span class="qty-label">Quantity</span>
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-num" id="modal-qty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-add-btn" id="modal-add-btn" onclick="addToCartFromModal()">Add to Selection →</button>
+        <button class="modal-wish-btn" onclick="wishlistFromModal()">♡ Add to Wishlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal">
+  <div class="checkout-backdrop" onclick="closeCheckout()"></div>
+  <div class="checkout-box">
+    <button class="checkout-close" onclick="closeCheckout()">✕</button>
+
+    <!-- PROGRESS BAR -->
+    <div class="checkout-progress" id="checkout-progress">
+      <div class="cp-step">
+        <div class="cp-dot active" id="cp1">1</div>
+        <span class="cp-label active" id="cpl1">Order</span>
+      </div>
+      <div class="cp-line"></div>
+      <div class="cp-step">
+        <div class="cp-dot" id="cp2">2</div>
+        <span class="cp-label" id="cpl2">Details</span>
+      </div>
+      <div class="cp-line"></div>
+      <div class="cp-step">
+        <div class="cp-dot" id="cp3">3</div>
+        <span class="cp-label" id="cpl3">Payment</span>
+      </div>
+      <div class="cp-line"></div>
+      <div class="cp-step">
+        <div class="cp-dot" id="cp4">✓</div>
+        <span class="cp-label" id="cpl4">Confirm</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: ORDER REVIEW -->
+    <div class="checkout-step active" id="step-1">
+      <div class="checkout-eyebrow">Step 1 of 3</div>
+      <h2 class="checkout-title">Your Selection</h2>
+      <p class="checkout-subtitle">Review your chosen timepieces before proceeding.</p>
+      <div class="order-summary-box" id="checkout-summary"></div>
+      <div class="checkout-nav">
+        <button class="btn-primary" style="flex:1;justify-content:center" onclick="goStep(2)">Continue to Details →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: CUSTOMER DETAILS -->
+    <div class="checkout-step" id="step-2">
+      <div class="checkout-eyebrow">Step 2 of 3</div>
+      <h2 class="checkout-title">Your Details</h2>
+      <p class="checkout-subtitle">We need your information to process and deliver your order.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input class="form-input" id="f-fname" type="text" placeholder="Ahmed">
+          <span class="form-error" id="e-fname">First name required</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input class="form-input" id="f-lname" type="text" placeholder="Khan">
+          <span class="form-error" id="e-lname">Last name required</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp *</label>
+          <input class="form-input" id="f-phone" type="tel" placeholder="03001234567">
+          <span class="form-error" id="e-phone">Valid phone required</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="f-email" type="email" placeholder="ahmed@email.com">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Full Address *</label>
+          <input class="form-input" id="f-address" type="text" placeholder="House No, Street, Area">
+          <span class="form-error" id="e-address">Address required</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">City *</label>
+          <input class="form-input" id="f-city" type="text" placeholder="Karachi">
+          <span class="form-error" id="e-city">City required</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Province</label>
+          <select class="form-select" id="f-province">
+            <option value="">Select Province</option>
+            <option>Sindh</option>
+            <option>Punjab</option>
+            <option>KPK</option>
+            <option>Balochistan</option>
+            <option>AJK</option>
+            <option>Gilgit-Baltistan</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Special Instructions (Optional)</label>
+          <textarea class="form-textarea" id="f-notes" placeholder="Any special requests or delivery notes..."></textarea>
+        </div>
+      </div>
+
+      <div class="checkout-nav">
+        <button class="btn-secondary" style="padding:14px 24px" onclick="goStep(1)">← Back</button>
+        <button class="btn-primary" style="flex:1;justify-content:center" onclick="validateStep2()">Continue to Payment →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PAYMENT -->
+    <div class="checkout-step" id="step-3">
+      <div class="checkout-eyebrow">Step 3 of 3</div>
+      <h2 class="checkout-title">Payment Method</h2>
+      <p class="checkout-subtitle">Choose how you would like to pay. All payments are secure and verified.</p>
+
+      <div class="payment-methods">
+        <label class="payment-option selected" id="pm-jazzcash" onclick="selectPayment('jazzcash')">
+          <input type="radio" name="payment" value="jazzcash" checked>
+          <div class="payment-option-icon">💚</div>
+          <div class="payment-option-name">JazzCash</div>
+        </label>
+        <label class="payment-option" id="pm-easypaisa" onclick="selectPayment('easypaisa')">
+          <input type="radio" name="payment" value="easypaisa">
+          <div class="payment-option-icon">🟢</div>
+          <div class="payment-option-name">Easypaisa</div>
+        </label>
+        <label class="payment-option" id="pm-bank" onclick="selectPayment('bank')">
+          <input type="radio" name="payment" value="bank">
+          <div class="payment-option-icon">🏦</div>
+          <div class="payment-option-name">Bank Transfer</div>
+        </label>
+        <label class="payment-option" id="pm-cod" onclick="selectPayment('cod')">
+          <input type="radio" name="payment" value="cod">
+          <div class="payment-option-icon">💵</div>
+          <div class="payment-option-name">Cash on Delivery</div>
+        </label>
+      </div>
+
+      <!-- Payment details (dynamic) -->
+      <div id="payment-details" style="background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);padding:20px;margin-bottom:24px">
+        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">JazzCash Account</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);letter-spacing:0.1em">0300-XXXXXXX</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px">Account Title: <span style="color:var(--text)">Your Name Here</span></div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Send payment → WhatsApp screenshot → Order confirmed ✓</div>
+      </div>
+
+      <div class="order-summary-box" id="checkout-summary-2"></div>
+
+      <div class="checkout-nav">
+        <button class="btn-secondary" style="padding:14px 24px" onclick="goStep(2)">← Back</button>
+        <button class="btn-primary" style="flex:1;justify-content:center" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: SUCCESS -->
+    <div class="checkout-step" id="step-4">
+      <div class="success-screen">
+        <div class="success-icon">✦</div>
+        <div class="checkout-title" style="color:var(--gold)">Order Placed!</div>
+        <p class="success-msg">Shukriya! Aapka order receive ho gaya hai. Hamare team ke saath rabta hoga 1-2 ghante mein WhatsApp pe. Abhi WhatsApp pe order confirm karen:</p>
+        <button class="whatsapp-confirm-btn" id="whatsapp-final-btn" onclick="sendWhatsApp()">
+          <span>📲</span> Confirm on WhatsApp
+        </button>
+        <p style="font-size:12px;color:var(--text-dim);margin-top:20px">Ya email bhejte hain automatically aapke seller ko.</p>
+        <button class="btn-secondary" style="margin-top:16px;padding:12px 28px" onclick="closeCheckout()">Continue Shopping</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// WATCH DATA
+const watches = [
+  {id:1,name:'Celestia Perpetual Calendar',brand:'Horlogerie Premier',ref:'HP-2401',price:42800,oldPrice:null,category:'dress',rating:5,badge:'new',img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, cal. HP-9650',Frequency:'28,800 vph',Power:'60 hours',Water:'30m',Case:'39mm stainless steel',Crystal:'Sapphire, domed'}},
+  {id:2,name:'Oceanum GMT Diver',brand:'Horlogerie Marine',ref:'HM-3802',price:18500,oldPrice:22000,category:'diver',rating:5,badge:null,img:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, cal. HM-400',Frequency:'21,600 vph',Power:'72 hours',Water:'300m',Case:'42mm DLC steel',Crystal:'Flat sapphire'}},
+  {id:3,name:'Grandmaster Tourbillon',brand:'Horlogerie Complications',ref:'HC-0012',price:128000,oldPrice:null,category:'tourbillon',rating:5,badge:'limited',img:'https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Manual, 62-piece tourbillon',Frequency:'21,600 vph',Power:'72 hours',Water:'30m',Case:'40mm platinum',Crystal:'Sapphire, anti-reflective'}},
+  {id:4,name:'Chronos Racing Chronograph',brand:'Horlogerie Sport',ref:'HS-5500',price:14200,oldPrice:16800,category:'sport',rating:5,badge:null,img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, column-wheel',Frequency:'28,800 vph',Power:'54 hours',Water:'100m',Case:'44mm titanium',Crystal:'Sapphire'}},
+  {id:5,name:'Lumière Dress Watch',brand:'Horlogerie Classique',ref:'HCL-8800',price:9800,oldPrice:null,category:'dress',rating:5,badge:'new',img:'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, ultra-thin',Frequency:'21,600 vph',Power:'42 hours',Water:'30m',Case:'38mm yellow gold',Crystal:'Sapphire, box'}},
+  {id:6,name:'Abyssal Diver Pro',brand:'Horlogerie Marine',ref:'HM-5000',price:22500,oldPrice:26000,category:'diver',rating:5,badge:null,img:'https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, helium escape',Frequency:'28,800 vph',Power:'70 hours',Water:'1000m',Case:'44mm black ceramic',Crystal:'Sapphire, flat'}},
+  {id:7,name:'Perpetuelle Squelette',brand:'Horlogerie Complications',ref:'HC-7200',price:89500,oldPrice:null,category:'tourbillon',rating:5,badge:'limited',img:'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Skeletonized manual',Frequency:'18,000 vph',Power:'96 hours',Water:'30m',Case:'41mm rose gold',Crystal:'Front & back sapphire'}},
+  {id:8,name:'Apex GMT Sport',brand:'Horlogerie Sport',ref:'HS-3300',price:11800,oldPrice:13500,category:'sport',rating:4,badge:null,img:'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&q=85&auto=format&fit=crop',specs:{Movement:'Automatic, GMT function',Frequency:'28,800 vph',Power:'54 hours',Water:'200m',Case:'42mm steel/ceramic',Crystal:'Sapphire'}},
+];
+
+const featuredWatch = watches[2];
+let cart = [];
+let wishlist = [];
+let modalQty = 1;
+let currentModalWatch = null;
+
+// PARTICLES
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouse = {x:window.innerWidth/2,y:window.innerHeight/2};
+
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    size:Math.random()*1.5+.3,opacity:Math.random()*.4+.1,
+    color:Math.random()>.7?'212,175,55':'192,192,192'
+  });
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.opacity})`;ctx.fill();
+  });
+  // Mouse glow
+  const gr=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,200);
+  gr.addColorStop(0,'rgba(212,175,55,0.04)');gr.addColorStop(1,'transparent');
+  ctx.fillStyle=gr;ctx.fillRect(0,0,canvas.width,canvas.height);
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// CURSOR
+const cursor=document.getElementById('cursor');
+const cursorRing=document.getElementById('cursor-ring');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  cx=e.clientX;cy=e.clientY;
+  mouse.x=e.clientX;mouse.y=e.clientY;
+  cursor.style.left=cx+'px';cursor.style.top=cy+'px';
+});
+function animateCursor(){
+  rx+=(cx-rx)*.12;ry+=(cy-ry)*.12;
+  cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.watch-card,.category-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';cursorRing.style.width='56px';cursorRing.style.height='56px'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';cursorRing.style.width='36px';cursorRing.style.height='36px'});
+});
+
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden');},2200);
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// RENDER WATCHES
+function renderStars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function fmtPrice(p){return '$'+p.toLocaleString()}
+
+function watchCardHTML(w){
+  const save=w.oldPrice?Math.round((1-w.price/w.oldPrice)*100):0;
+  return `<div class="watch-card" data-cat="${w.category}" data-id="${w.id}">
+    <div class="card-img-wrap">
+      ${w.badge?`<span class="card-badge badge-${w.badge=='limited'?'limited':w.badge=='new'?'new':'sold'}">${w.badge}</span>`:''}
+      <button class="wishlist-btn" onclick="toggleWishlist(${w.id},this)" title="Wishlist">♡</button>
+      <img src="${w.img}" alt="${w.name}" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-brand">${w.brand}</div>
+      <div class="card-name">${w.name}</div>
+      <div class="card-ref">Ref. ${w.ref}</div>
+      <div class="card-stars">${'★'.repeat(w.rating)}${'☆'.repeat(5-w.rating)}</div>
+      <div class="card-price-row">
+        <span class="card-price">${fmtPrice(w.price)}</span>
+        ${w.oldPrice?`<span class="card-price-old">${fmtPrice(w.oldPrice)}</span><span class="card-price-save">−${save}%</span>`:''}
+      </div>
+      <div class="card-actions">
+        <button class="add-cart-btn" id="cart-btn-${w.id}" onclick="addToCart(${JSON.stringify({name:w.name,brand:w.brand,price:w.price,img:w.img}).replace(/"/g,"'")})">Add to Selection</button>
+        <button class="quick-view-btn" onclick="openModal(watches.find(x=>x.id==${w.id}))" title="Quick View">⤢</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('collections-grid').innerHTML = watches.slice(0,6).map(watchCardHTML).join('');
+document.getElementById('bestsellers-grid').innerHTML = watches.slice(0,4).map(watchCardHTML).join('');
+document.getElementById('arrivals-grid').innerHTML = watches.slice(4).map(watchCardHTML).join('');
+
+// FILTERS
+function filterWatches(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards=document.querySelectorAll('#collections-grid .watch-card');
+  cards.forEach(c=>{
+    const show=cat==='all'||c.dataset.cat===cat;
+    c.style.display=show?'':'none';
+  });
+}
+
+// WISHLIST
+function toggleWishlist(id,btn){
+  const idx=wishlist.indexOf(id);
+  if(idx>-1){wishlist.splice(idx,1);btn.classList.remove('active');btn.textContent='♡'}
+  else{wishlist.push(id);btn.classList.add('active');btn.textContent='♥';showToast('Added to wishlist')}
+}
+
+// CART
+function addToCart(w){
+  const existing=cart.find(c=>c.name===w.name);
+  if(existing){existing.qty++}else{cart.push({...w,qty:1})}
+  updateCartUI();
+  showToast('Added to your selection','gold');
+  openCart();
+}
+
+function updateCartUI(){
+  const count=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  const items=document.getElementById('cart-items');
+  const footer=document.getElementById('cart-footer');
+  if(cart.length===0){
+    items.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">◇</div><div class="cart-empty-text">Your cart awaits a timepiece</div></div>`;
+    footer.style.display='none';return;
+  }
+  footer.style.display='block';
+  items.innerHTML=cart.map((c,i)=>`<div class="cart-item">
+    <img class="cart-item-img" src="${c.img}" alt="${c.name}">
+    <div class="cart-item-info">
+      <div class="cart-item-brand">${c.brand||'Horlogerie'}</div>
+      <div class="cart-item-name">${c.name}</div>
+      <div class="cart-item-price">${fmtPrice(c.price)}</div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="updateQty(${i},-1)">−</button>
+        <span class="qty-num">${c.qty}</span>
+        <button class="qty-btn" onclick="updateQty(${i},1)">+</button>
+        <button class="remove-btn" onclick="removeItem(${i})">✕</button>
+      </div>
+    </div>
+  </div>`).join('');
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('cart-total').textContent=fmtPrice(total);
+}
+
+function updateQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartUI()}
+function removeItem(i){cart.splice(i,1);updateCartUI()}
+function openCart(){document.getElementById('cart-sidebar').classList.add('open');document.getElementById('overlay').classList.add('active')}
+function closeCart(){document.getElementById('cart-sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('active')}
+document.getElementById('cart-btn').addEventListener('click',openCart);
+document.getElementById('cart-close').addEventListener('click',closeCart);
+document.getElementById('overlay').addEventListener('click',closeCart);
+
+function checkout(){
+  if(cart.length===0){showToast('Cart is empty!');return}
+  closeCart();
+  openCheckout();
+}
+
+// ===== CHECKOUT SYSTEM =====
+const SELLER_WHATSAPP = '923201351093'; // <-- APNA WHATSAPP NUMBER YAHAN DALEN
+const SELLER_EMAIL    = 'your@email.com'; // <-- APNI EMAIL YAHAN DALEN
+const FORMSPREE_ID    = 'xvzjajwl'; // <-- Formspree.io se milega
+
+let selectedPayment = 'jazzcash';
+let currentStep = 1;
+
+const paymentDetails = {
+  jazzcash:  {title:'JazzCash Account',   number:'0300-XXXXXXX', note:'Account Title: Your Name Here'},
+  easypaisa: {title:'Easypaisa Account',  number:'0300-XXXXXXX', note:'Account Title: Your Name Here'},
+  bank:      {title:'Bank Account (MCB)', number:'1234-5678-9012-3456', note:'IBAN: PK00MCB0000000000000000'},
+  cod:       {title:'Cash on Delivery',   number:'',  note:'Payment on delivery — available in selected cities only.'},
+};
+
+function openCheckout(){
+  renderCheckoutSummary('checkout-summary');
+  renderCheckoutSummary('checkout-summary-2');
+  goStep(1);
+  document.getElementById('checkout-modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function closeCheckout(){
+  document.getElementById('checkout-modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+function goStep(n){
+  currentStep=n;
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('step-'+i).classList.toggle('active',i===n);
+    const dot=document.getElementById('cp'+i);
+    const lbl=document.getElementById('cpl'+i);
+    if(i<n){dot.classList.add('done');dot.classList.remove('active');lbl.classList.remove('active')}
+    else if(i===n){dot.classList.add('active');dot.classList.remove('done');lbl.classList.add('active')}
+    else{dot.classList.remove('active','done');lbl.classList.remove('active')}
+  });
+  document.getElementById('checkout-progress').style.display=n===4?'none':'flex';
+}
+
+function renderCheckoutSummary(targetId){
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById(targetId).innerHTML=
+    cart.map(c=>`<div class="order-summary-item">
+      <span class="osi-name">${c.name} <span style="color:var(--text-dim)">×${c.qty}</span></span>
+      <span class="osi-price">${fmtPrice(c.price*c.qty)}</span>
+    </div>`).join('')+
+    `<div class="order-summary-item">
+      <span class="osi-total-label">Total</span>
+      <span class="osi-total-price">${fmtPrice(total)}</span>
+    </div>`;
+}
+
+function selectPayment(method){
+  selectedPayment=method;
+  ['jazzcash','easypaisa','bank','cod'].forEach(m=>{
+    document.getElementById('pm-'+m).classList.toggle('selected',m===method);
+  });
+  const d=paymentDetails[method];
+  document.getElementById('payment-details').innerHTML=
+    `<div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">${d.title}</div>
+     ${d.number?`<div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);letter-spacing:0.1em">${d.number}</div>`:''}
+     <div style="font-size:12px;color:var(--text-muted);margin-top:8px">${d.note}</div>
+     ${method!=='cod'?'<div style="font-size:12px;color:var(--text-muted);margin-top:6px">Payment send karen → WhatsApp pe screenshot → Order confirmed ✓</div>':''}`;
+}
+
+function validateStep2(){
+  let ok=true;
+  const fields=[
+    {id:'f-fname',err:'e-fname',check:v=>v.trim().length>1},
+    {id:'f-lname',err:'e-lname',check:v=>v.trim().length>1},
+    {id:'f-phone',err:'e-phone',check:v=>/^0\d{9,10}$/.test(v.replace(/[-\s]/g,''))},
+    {id:'f-address',err:'e-address',check:v=>v.trim().length>5},
+    {id:'f-city',err:'e-city',check:v=>v.trim().length>2},
+  ];
+  fields.forEach(f=>{
+    const val=document.getElementById(f.id).value;
+    const err=document.getElementById(f.err);
+    const pass=f.check(val);
+    err.classList.toggle('show',!pass);
+    document.getElementById(f.id).style.borderColor=pass?'':'rgba(226,85,85,0.6)';
+    if(!pass)ok=false;
+  });
+  if(ok){renderCheckoutSummary('checkout-summary-2');goStep(3)}
+}
+
+function getOrderDetails(){
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  return {
+    fname: document.getElementById('f-fname').value,
+    lname: document.getElementById('f-lname').value,
+    phone: document.getElementById('f-phone').value,
+    email: document.getElementById('f-email').value,
+    address: document.getElementById('f-address').value,
+    city: document.getElementById('f-city').value,
+    province: document.getElementById('f-province').value,
+    notes: document.getElementById('f-notes').value,
+    payment: selectedPayment,
+    items: cart.map(c=>`${c.name} ×${c.qty} = ${fmtPrice(c.price*c.qty)}`).join(' | '),
+    total: fmtPrice(total),
+  };
+}
+
+function placeOrder(){
+  const o=getOrderDetails();
+
+  // 1. Formspree email (seller ko email)
+  if(FORMSPREE_ID!=='YOUR_FORMSPREE_ID'){
+    fetch(`https://formspree.io/f/${FORMSPREE_ID}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _subject:`New Watch Order — ${o.fname} ${o.lname}`,
+        Name:`${o.fname} ${o.lname}`,
+        Phone:o.phone,Email:o.email,
+        Address:`${o.address}, ${o.city}, ${o.province}`,
+        Items:o.items,Total:o.total,
+        Payment:o.payment,Notes:o.notes,
+      })
+    });
+  }
+
+  // 2. Go to success screen
+  goStep(4);
+  cart=[];updateCartUI();
+}
+
+function sendWhatsApp(){
+  const o=getOrderDetails();
+  const msg=
+`🕐 *New Order — Horlogerie*
+
+👤 *Customer:* ${o.fname} ${o.lname}
+📞 *Phone:* ${o.phone}
+📧 *Email:* ${o.email||'—'}
+
+📦 *Items:*
+${o.items}
+💰 *Total: ${o.total}*
+
+🏠 *Address:* ${o.address}, ${o.city}, ${o.province}
+💳 *Payment:* ${o.payment.toUpperCase()}
+
+📝 *Notes:* ${o.notes||'—'}`;
+
+  window.open(`https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// MODAL
+function openModal(w){
+  if(!w)return;
+  currentModalWatch=w;modalQty=1;
+  document.getElementById('modal-img').src=w.img;
+  document.getElementById('modal-brand').textContent=w.brand;
+  document.getElementById('modal-name').textContent=w.name;
+  document.getElementById('modal-ref').textContent='Ref. '+w.ref;
+  document.getElementById('modal-price').textContent=fmtPrice(w.price);
+  document.getElementById('modal-qty').textContent=1;
+  if(w.specs){
+    document.getElementById('modal-specs').innerHTML=Object.entries(w.specs).map(([k,v])=>`<div class="modal-spec-row"><span class="modal-spec-key">${k}</span><span class="modal-spec-val">${v}</span></div>`).join('');
+  }
+  document.getElementById('product-modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('product-modal').classList.remove('active');document.body.style.overflow=''}
+function changeQty(d){modalQty=Math.max(1,modalQty+d);document.getElementById('modal-qty').textContent=modalQty}
+function addToCartFromModal(){if(currentModalWatch)addToCart({...currentModalWatch,qty:modalQty});closeModal()}
+function wishlistFromModal(){if(currentModalWatch)showToast('Added to wishlist')}
+
+// SEARCH
+document.getElementById('search-btn').addEventListener('click',()=>{
+  document.getElementById('search-overlay').classList.add('active');
+  setTimeout(()=>document.getElementById('search-input').focus(),100);
+});
+document.getElementById('search-close').addEventListener('click',()=>document.getElementById('search-overlay').classList.remove('active'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('search-overlay').classList.remove('active');closeModal()}});
+
+// HAMBURGER
+document.getElementById('hamburger-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('active'));
+document.getElementById('mobile-close').addEventListener('click',()=>document.getElementById('mobile-menu').classList.remove('active'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.remove('active')));
+
+// NEWSLETTER
+function subscribeNewsletter(){
+  const e=document.getElementById('nl-email');
+  if(!e.value||!e.value.includes('@')){showToast('Please enter a valid email address');return}
+  e.value='';showToast('Welcome to the Inner Circle ✦','gold');
+}
+
+// TOAST
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type==='gold'?' toast-gold':'');
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// COUNTDOWN
+function updateCountdown(){
+  const end=new Date();end.setDate(end.getDate()+7);end.setHours(end.getHours()+14);end.setMinutes(end.getMinutes()+32);
+  const stored=localStorage.getItem('cdEnd')||end.toISOString();
+  if(!localStorage.getItem('cdEnd'))localStorage.setItem('cdEnd',end.toISOString());
+  const target=new Date(localStorage.getItem('cdEnd'));
+  const now=new Date();const diff=target-now;
+  if(diff<=0)return;
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// SCROLL REVEALS
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:.08,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el=>revealObserver.observe(el));
+
+// GSAP PARALLAX (if loaded)
+if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to('.hero-watch',{y:-80,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
+  gsap.to('.glow-ring',{y:-40,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1.5}});
+}
+
+// Sold fill animation
+const soldFill=document.querySelector('.sold-fill');
+if(soldFill){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){soldFill.style.width='73%'}});
+  },{threshold:.3});
+  obs.observe(soldFill);
+}
+</script>
+</body>
+</html>
